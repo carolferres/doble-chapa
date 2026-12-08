@@ -148,7 +148,7 @@
   .hero .eyebrow { color: var(--amarelo-luz); }
   .hero h1 {
     font-family: 'Fraunces', Georgia, serif;
-    color: #7fa8a9; font-size: clamp(1rem, 2vw, 1.5rem); font-weight: 500;
+    color: #fff; font-size: clamp(1rem, 2vw, 1.5rem); font-weight: 500;
     line-height: 1.2; letter-spacing: 0; margin: 0 0 20px; white-space: nowrap;
     display: inline-block; background: #1d1d1f; position: relative;
     padding: 9px 20px 11px 26px;
@@ -165,7 +165,7 @@
   }
 
   /* ====== STRIP ====== */
-  .strip { background: #1d1d1f; color: #7fa8a9; overflow: hidden; padding: 13px 0; }
+  .strip { background: #1d1d1f; color: #fff; overflow: hidden; padding: 13px 0; }
   .strip-track { display: flex; gap: 0; white-space: nowrap; animation: marquee 32s linear infinite; }
   .strip-track span {
     font-size: 0.82rem; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 600; opacity: 0.95;
@@ -263,10 +263,19 @@
   /* ====== O LUGAR ====== */
   .lugar-grid { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 60px; align-items: center; }
   .lugar h2 { font-size: clamp(2.2rem, 3vw, 2.5rem); font-family: 'Fraunces', Georgia, serif; font-weight: 500; color: var(--tinta); }
-  .lugar .body p { margin-top: 1.05em; color: var(--tinta); }
+  .lugar .body p, .proposta .lugar-grid .body p { margin-top: 1.05em; color: var(--tinta); }
   .lugar .body p:first-child { margin-top: 0; }
+  .proposta .lugar-grid h2 { margin-bottom: 18px; }
+  .proposta .lugar-grid .body p[data-lang-pt]:first-child, .proposta .lugar-grid .body p[data-lang-es]:nth-child(2) { margin-top: 0; }
   .lugar .body strong { font-weight: 700; }
   .lugar-img { width: 100%; height: auto; border-radius: 4px; display: block; }
+  .vinil h2 { font-size: clamp(2.2rem, 3vw, 2.5rem); font-family: 'Fraunces', Georgia, serif; font-weight: 500; }
+  .vinil .body p { color: var(--tinta); font-size: 1.08rem; max-width: none; }
+  .vinil-fotos { display: flex; gap: 18px; margin-top: 56px; align-items: flex-start; }
+  .vinil-fotos img { display: block; min-width: 0; height: auto; border-radius: 4px; }
+  .vinil-fotos .f-sala { flex: 1340 1 0; }
+  .vinil-fotos .f-parede { flex: 1087 1 0; }
+  @media (max-width: 620px) { .vinil-fotos { flex-direction: column; gap: 12px; margin-top: 32px; } .vinil-fotos img { width: 100%; } }
 
   /* ====== ECOSSISTEMA ====== */
   .eco h2 { font-size: clamp(2.2rem, 3vw, 2.5rem); font-family: 'Fraunces', Georgia, serif; font-weight: 500; }
@@ -388,7 +397,7 @@
     }
     .hero-text { text-align: right; max-width: none; margin-left: auto; }
     .hero h1 {
-      display: inline-block; color: #7fa8a9; background: #1d1d1f;
+      display: inline-block; color: #fff; background: #1d1d1f;
       font-size: clamp(0.55rem, 3.1vw, 1.15rem); line-height: 1.3; letter-spacing: 0;
       padding: 7px 14px 9px 16px; margin: 0;
       white-space: nowrap; text-align: right; border-radius: 0; text-shadow: none;
@@ -397,7 +406,7 @@
       content: ""; display: block; position: absolute;
       top: 0; bottom: 0; left: 100%; width: 100vw; background: #1d1d1f;
     }
-    .casa h2, .cardapio-intro h2, .chapa-sec h2, .lugar h2, .eco h2, .ide h2, .convite h2, .proposta h2, .ji h2 { font-size: 1.85rem; }
+    .casa h2, .cardapio-intro h2, .chapa-sec h2, .lugar h2, .vinil h2, .eco h2, .ide h2, .convite h2, .proposta h2, .ji h2 { font-size: 1.85rem; }
     .eixos, .press { grid-template-columns: 1fr; }
     .hero-lead { color: var(--tinta); text-shadow: none; }
     .hero-lead strong { color: var(--tinta); }
@@ -497,9 +506,10 @@
     <nav class="section-nav" aria-label="Seções">
       <a href="#casa" data-lang-pt>Bem-vindos</a><a href="#casa" data-lang-es>Bienvenidos</a>
       <a href="#proposta" data-lang-pt>A proposta</a><a href="#proposta" data-lang-es>La propuesta</a>
+      <a href="#vinil" data-lang-pt>Sala de vinil</a><a href="#vinil" data-lang-es>Sala de vinilo</a>
+      <a href="#encontros" data-lang-pt>Encontros</a><a href="#encontros" data-lang-es>Encuentros</a>
       <a href="#ji" data-lang-pt>O lugar</a><a href="#ji" data-lang-es>El lugar</a>
       <a href="#eco" data-lang-pt>Circuito</a><a href="#eco" data-lang-es>Circuito</a>
-      <a href="#lugar" data-lang-pt>A casa</a><a href="#lugar" data-lang-es>La casa</a>
       <a href="#ide" data-lang-pt>Idealizadora</a><a href="#ide" data-lang-es>Idealizadora</a>
       <a href="#convite" data-lang-pt>Contato</a><a href="#convite" data-lang-es>Contacto</a>
     </nav>
@@ -562,7 +572,7 @@
 <!-- ============== A PROPOSTA ============== -->
 <section class="block proposta" id="proposta">
   <div class="container">
-    <div class="casa-grid">
+    <div class="lugar-grid">
       <div class="reveal">
         <div class="label eyebrow">
           <span data-lang-pt>02 · A proposta</span>
@@ -572,17 +582,68 @@
           <span data-lang-pt>Uma casa cultural<br>binacional</span>
           <span data-lang-es>Una casa cultural<br>binacional</span>
         </h2>
+        <div class="body">
+          <p data-lang-pt>Sediada em <strong>José Ignacio</strong>, povoado de pescadores no litoral uruguaio, a casa apresenta produções culturais brasileiras ao mercado internacional e fortalece o intercâmbio e as conexões entre Brasil e América&nbsp;Latina.</p>
+          <p data-lang-es>Con sede en <strong>José Ignacio</strong>, pueblo de pescadores en la costa uruguaya, la casa presenta producciones culturales brasileñas al mercado internacional y fortalece el intercambio y las conexiones entre Brasil y América&nbsp;Latina.</p>
+        </div>
+      </div>
+      <div class="reveal">
+        <img class="lugar-img" src="https://carolferres.github.io/content/Frente-nanquim.png" alt="Ilustração em nanquim e aquarela da fachada da Casa Doble Chapa em José Ignacio"/>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============== SALA DE VINIL ============== -->
+<section class="block vinil" id="vinil">
+  <div class="container">
+    <div class="casa-grid">
+      <div class="reveal">
+        <div class="eyebrow">
+          <span data-lang-pt>03 · A sala de vinil</span>
+          <span data-lang-es>03 · La sala de vinilo</span>
+        </div>
+        <h2>
+          <span data-lang-pt>Música para ouvir junto</span>
+          <span data-lang-es>Música para escuchar juntos</span>
+        </h2>
       </div>
       <div class="body reveal split-line">
-        <p data-lang-pt>Sediada em <strong>José Ignacio</strong>, a casa apresenta produções culturais brasileiras ao mercado internacional, fortalece o intercâmbio e as conexões entre Brasil e América Latina. De&nbsp;janeiro a abril, a programação se organiza em quatro eixos permanentes.</p>
-        <p data-lang-es>Con sede en <strong>José Ignacio</strong>, la casa presenta producciones culturales brasileñas al mercado internacional, fortalece el intercambio y las conexiones entre Brasil y América Latina. De&nbsp;enero a abril, la programación se organiza en cuatro ejes permanentes.</p>
+        <p data-lang-pt>A sala de vinil nasce com os 12 melhores vinis brasileiros. Entre os encontros da temporada, a casa se abre para ouvir junto: quem vem traz um disco, e é assim que a coleção&nbsp;cresce.</p>
+        <p data-lang-es>La sala de vinilo nace con los 12 mejores vinilos brasileños. Entre los encuentros de la temporada, la casa se abre para escuchar juntos: quien viene trae un disco, y así crece la&nbsp;colección.</p>
+      </div>
+    </div>
+    <div class="vinil-fotos reveal">
+      <img class="f-parede" src="https://carolferres.github.io/content/parede-vinis.jpg" alt="Os 12 vinis brasileiros expostos na parede da sala de vinil"/>
+      <img class="f-sala" src="https://carolferres.github.io/content/sala-vinil-frente.jpg" alt="Sala de vinil da Casa Doble Chapa: os 12 vinis brasileiros expostos na parede, o toca-discos e as caixas de som"/>
+    </div>
+  </div>
+</section>
+
+<!-- ============== OS ENCONTROS ============== -->
+<section class="block proposta" id="encontros">
+  <div class="container">
+    <div class="casa-grid" style="align-items: center;">
+      <div class="reveal">
+        <div class="label eyebrow">
+          <span data-lang-pt>04 · Os encontros</span>
+          <span data-lang-es>04 · Los encuentros</span>
+        </div>
+        <h2>
+          <span data-lang-pt>Quatro linguagens</span>
+          <span data-lang-es>Cuatro lenguajes</span>
+        </h2>
+      </div>
+      <div class="body reveal split-line">
+        <p data-lang-pt>Ao longo da temporada, a casa recebe músicos, artistas, escritores e cineastas brasileiros, em sintonia com o calendário cultural de José&nbsp;Ignacio.</p>
+        <p data-lang-es>A lo largo de la temporada, la casa recibe a músicos, artistas, escritores y cineastas brasileños, en sintonía con el calendario cultural de José&nbsp;Ignacio.</p>
       </div>
     </div>
     <div class="eixos reveal">
       <div class="eixo">
         <div class="eixo-head"><span class="plate">1</span><h3>Música</h3></div>
-        <p data-lang-pt>Sessões de escuta em vinil e encontros musicais com artistas brasileiros, em formato íntimo, que levam a música do Brasil ao público e aos programadores da região.</p>
-        <p data-lang-es>Sesiones de escucha en vinilo y encuentros musicales con artistas brasileños, en formato íntimo, que llevan la música de Brasil al público y a los programadores de la región.</p>
+        <p data-lang-pt>Encontros com músicos brasileiros, em formato íntimo, que levam a música do Brasil ao público da região.</p>
+        <p data-lang-es>Encuentros con músicos brasileños, en formato íntimo, que llevan la música de Brasil al público de la región.</p>
       </div>
       <div class="eixo">
         <div class="eixo-head"><span class="plate">2</span><h3>Arte</h3></div>
@@ -596,8 +657,8 @@
       </div>
       <div class="eixo">
         <div class="eixo-head"><span class="plate">4</span><h3><span data-lang-pt>Cinema</span><span data-lang-es>Cine</span></h3></div>
-        <p data-lang-pt>Salas de roteiro para projetos de cinema em coprodução, que conectam realizadores brasileiros a produtores latino-americanos.</p>
-        <p data-lang-es>Salas de guion para proyectos de cine en coproducción, que conectan realizadores brasileños con productores latinoamericanos.</p>
+        <p data-lang-pt>Na semana do José Ignacio International Film Festival, salas de roteiro que conectam realizadores brasileiros a produtores latino&#8209;americanos.</p>
+        <p data-lang-es>En la semana del José Ignacio International Film Festival, salas de guion que conectan realizadores brasileños con productores latinoamericanos.</p>
       </div>
     </div>
   </div>
@@ -609,8 +670,8 @@
     <div class="casa-grid">
       <div class="reveal">
         <div class="label eyebrow">
-          <span data-lang-pt>03 · O lugar</span>
-          <span data-lang-es>03 · El lugar</span>
+          <span data-lang-pt>05 · O lugar</span>
+          <span data-lang-es>05 · El lugar</span>
         </div>
         <h2>
           <span data-lang-pt>Por que José Ignacio?</span>
@@ -618,10 +679,8 @@
         </h2>
       </div>
       <div class="body reveal split-line">
-        <p data-lang-pt>Antigo povoado de pescadores numa pequena península entre duas lagoas, a 40 km de Punta del Este, <strong>José Ignacio</strong> se tornou um dos destinos mais exclusivos da América do Sul.</p>
-        <p data-lang-pt>Regras locais preservam a escala de aldeia. No verão, o povoado recebe viajantes do mundo inteiro, e o <strong>Parador La Huella</strong> é sua mesa mais&nbsp;famosa.</p>
-        <p data-lang-es>Antiguo pueblo de pescadores en una pequeña península entre dos lagunas, a 40 km de Punta del Este, <strong>José Ignacio</strong> se convirtió en uno de los destinos más exclusivos de América del Sur.</p>
-        <p data-lang-es>Reglas locales preservan la escala de aldea. En verano, el pueblo recibe viajeros de todo el mundo, y el <strong>Parador La Huella</strong> es su mesa más&nbsp;famosa.</p>
+        <p data-lang-pt>Antigo povoado de pescadores numa pequena península entre duas lagoas, a 40 km de Punta del Este, <strong>José Ignacio</strong> se tornou um dos destinos mais exclusivos da América do Sul. Regras locais preservam a escala de aldeia. No verão, o povoado recebe viajantes do mundo inteiro, e o Parador La Huella é sua mesa mais&nbsp;famosa.</p>
+        <p data-lang-es>Antiguo pueblo de pescadores en una pequeña península entre dos lagunas, a 40 km de Punta del Este, <strong>José Ignacio</strong> se convirtió en uno de los destinos más exclusivos de América del Sur. Reglas locales preservan la escala de aldea. En verano, el pueblo recibe viajeros de todo el mundo, y el Parador La Huella es su mesa más&nbsp;famosa.</p>
       </div>
     </div>
     <div class="press reveal">
@@ -666,8 +725,8 @@
   <div class="container">
     <div class="reveal">
       <div class="eyebrow verde">
-        <span data-lang-pt>04 · O circuito de José Ignacio</span>
-        <span data-lang-es>04 · El circuito de José Ignacio</span>
+        <span data-lang-pt>06 · O circuito de José Ignacio</span>
+        <span data-lang-es>06 · El circuito de José Ignacio</span>
       </div>
       <h2>
         <span data-lang-pt>Entre boas companhias</span>
@@ -761,43 +820,14 @@
   </div>
 </section>
 
-<!-- ============== DOBLE CHAPA ============== -->
-<section class="block lugar" id="lugar">
-  <div class="container">
-    <div class="lugar-grid">
-      <div class="reveal">
-        <div class="eyebrow">
-          <span data-lang-pt>05 · A casa</span>
-          <span data-lang-es>05 · La casa</span>
-        </div>
-        <h2>
-          <span data-lang-pt>De portas abertas</span>
-          <span data-lang-es>De puertas abiertas</span>
-        </h2>
-        <div class="body">
-          <p data-lang-pt>A casa fica no coração de <strong>José Ignacio</strong>, um povoado de pescadores no litoral uruguaio e ponto de encontro cultural.</p>
-          <p data-lang-pt>Por fora, a <strong>Casa Doble Chapa</strong> é uma casa simples perto da praça. A frente guarda o mesmo gesto de antes: discreta na rua, generosa na soleira.</p>
-          <p data-lang-pt>Lá dentro, uma discoteca de vinil reúne música brasileira para sessões de escuta, e cresce com os discos trazidos pela comunidade.</p>
-          <p data-lang-es>La casa está en el corazón de <strong>José Ignacio</strong>, un pueblo de pescadores en la costa uruguaya y punto de encuentro cultural.</p>
-          <p data-lang-es>Por fuera, <strong>Casa Doble Chapa</strong> es una casa simple cerca de la plaza. El frente conserva el mismo gesto de antes: discreta en la calle, generosa en el umbral.</p>
-          <p data-lang-es>Adentro, una discoteca de vinilos reúne música brasileña para sesiones de escucha, y crece con los discos que trae la comunidad.</p>
-        </div>
-      </div>
-      <div class="reveal">
-        <img class="lugar-img" src="https://carolferres.github.io/content/Frente-nanquim.png" alt="Ilustração em nanquim e aquarela da fachada da Casa Doble Chapa em José Ignacio"/>
-      </div>
-    </div>
-  </div>
-</section>
-
 <!-- ============== IDEALIZADORA ============== -->
 <section class="block ide" id="ide">
   <div class="container">
     <div class="ide-grid">
       <div class="ide-text reveal">
         <div class="eyebrow">
-          <span data-lang-pt>06 · Idealizadora</span>
-          <span data-lang-es>06 · Idealizadora</span>
+          <span data-lang-pt>07 · Idealizadora</span>
+          <span data-lang-es>07 · Idealizadora</span>
         </div>
         <h2>Carolina Ferrés</h2>
 
@@ -820,8 +850,8 @@
     <div class="casa-grid">
       <div class="reveal">
         <div class="eyebrow">
-          <span data-lang-pt>07 · Contato</span>
-          <span data-lang-es>07 · Contacto</span>
+          <span data-lang-pt>08 · Contato</span>
+          <span data-lang-es>08 · Contacto</span>
         </div>
         <h2>
           <span data-lang-pt>Vamos sentar à mesa</span>
