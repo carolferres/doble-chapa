@@ -431,7 +431,8 @@
   .mes-nome { font-size: 0.78rem; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 700; margin-bottom: 12px; }
   .mes-bar { padding: 14px 16px; border-radius: 4px; background: #1f1f21; color: #efe9dd; font-weight: 500; }
   .mes.off .mes-bar { background: transparent; color: #356b69; border: 1.5px dashed #b8b8b8; }
-  .ide-contatos { margin-top: 32px; padding-top: 22px; border-top: 1px solid var(--rule-strong); }
+  .ide-contatos { margin-top: 32px; padding-top: 22px; border-top: 1px solid var(--rule-strong); display: grid; grid-template-columns: auto auto; justify-content: start; gap: 22px 64px; }
+  .ide-contatos .contato-item:first-child { grid-column: 1 / -1; }
   @media (max-width: 880px) {
     .espacos, .modelo-grid { grid-template-columns: 1fr 1fr; gap: 22px; }
     .timeline { grid-template-columns: 1fr; }
@@ -885,8 +886,8 @@
         </div>
         <h2>Carolina Ferrés</h2>
 
-        <p data-lang-pt>Atuo na&nbsp;construção de&nbsp;pontes culturais, institucionais e&nbsp;narrativas entre o&nbsp;universo brasileiro e&nbsp;o&nbsp;hispano&#8209;latino. A&nbsp;Casa Brasil nasce dessa dupla&nbsp;pertença.</p>
-        <p data-lang-es>Actúo en&nbsp;la&nbsp;construcción de&nbsp;puentes culturales, institucionales y&nbsp;narrativos entre el&nbsp;universo brasileño y&nbsp;el&nbsp;hispano&#8209;latino. Casa Brasil nace de&nbsp;esa&nbsp;doble&nbsp;pertenencia.</p>
+        <p data-lang-pt>Sou&nbsp;uruguaia, vivo e&nbsp;trabalho em&nbsp;São&nbsp;Paulo, Brasil, desde a&nbsp;infância. Atuo na&nbsp;construção de&nbsp;pontes culturais, institucionais e&nbsp;narrativas entre o&nbsp;universo hispano&#8209;americano e&nbsp;o&nbsp;brasileiro. A&nbsp;Casa Brasil nasce dessa dupla&nbsp;pertença.</p>
+        <p data-lang-es>Soy&nbsp;uruguaya, vivo y&nbsp;trabajo en&nbsp;São&nbsp;Paulo, Brasil, desde la&nbsp;infancia. Actúo en&nbsp;la&nbsp;construcción de&nbsp;puentes culturales, institucionales y&nbsp;narrativos entre el&nbsp;universo hispanoamericano y&nbsp;el&nbsp;brasileño. Casa Brasil nace de&nbsp;esa&nbsp;doble&nbsp;pertenencia.</p>
         <div class="contato-row ide-contatos">
       <div class="contato-item">
         <div class="tag">E-mail</div>
