@@ -11,9 +11,7 @@
 <meta property="og:url" content="https://doblechapa.art/">
 <meta property="og:title" content="Casa Brasil – Um pedacinho do Brasil no coração de José Ignacio">
 <meta property="og:description" content="Casa cultural brasileira em José Ignacio, Punta del Este, Uruguai, onde música, arte, literatura e cozinha se encontram à mesma mesa.">
-<meta property="og:image" content="https://carolferres.github.io/content/CasaDobleChapa-og.jpg">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
+<meta property="og:image" content="https://carolferres.github.io/content/Cozinha-capa.jpg">
 <meta property="og:locale" content="pt_BR">
 <meta property="og:locale:alternate" content="es_UY">
 <meta property="og:site_name" content="Casa Brasil">
@@ -22,7 +20,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Casa Brasil – Um pedacinho do Brasil no coração de José Ignacio">
 <meta name="twitter:description" content="Casa cultural brasileira em José Ignacio, Punta del Este, Uruguai, onde música, arte, literatura e cozinha se encontram à mesma mesa.">
-<meta name="twitter:image" content="https://carolferres.github.io/content/CasaDobleChapa-og.jpg">
+<meta name="twitter:image" content="https://carolferres.github.io/content/Cozinha-capa.jpg">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -133,7 +131,8 @@
 
   /* ====== HERO (foto no fundo) ====== */
   .hero { position: relative; overflow: hidden; }
-  .hero-bg { position: relative; display: block; width: 100%; height: auto; z-index: 0; filter: brightness(0.95); }
+  .hero-bg { position: relative; display: block; width: 100%; height: auto; z-index: 0; }
+  @media (min-width: 881px) { .hero-bg { height: auto; aspect-ratio: 1600 / 668; object-fit: cover; object-position: center 100%; } }
   .hero-scrim {
     position: absolute; inset: 0; z-index: 1;
     background: linear-gradient(to bottom left,
@@ -166,7 +165,10 @@
 
   /* ====== STRIP ====== */
   .strip { background: #1d1d1f; color: #fff; overflow: hidden; padding: 13px 0; }
-  .strip-track { display: flex; gap: 0; white-space: nowrap; animation: marquee 32s linear infinite; }
+  .strip-track { display: block; }
+  .strip-row { line-height: 1.9; }
+  .strip-row span { white-space: nowrap; display: inline-block; }
+  .strip-row span:last-child::after { content: none; }
   .strip-track span {
     font-size: 0.82rem; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 600; opacity: 0.95;
   }
@@ -314,7 +316,7 @@
   .contato-item a:hover { color: var(--amarelo); }
 
   /* ====== A PROPOSTA (eixos) ====== */
-  .proposta h2, .ji h2 { font-size: clamp(2.2rem, 3vw, 2.5rem); font-family: 'Fraunces', Georgia, serif; font-weight: 500; }
+  .proposta h2, .ji h2, .modelo h2, .temporada h2 { font-size: clamp(2.2rem, 3vw, 2.5rem); font-family: 'Fraunces', Georgia, serif; font-weight: 500; }
   .proposta .body p, .ji .body p { color: var(--tinta); font-size: 1.08rem; max-width: none; }
   .ji .body p + p { margin-top: 1em; }
   .split-line { border-left: 1px solid #000; padding-left: 36px; }
@@ -406,7 +408,7 @@
       content: ""; display: block; position: absolute;
       top: 0; bottom: 0; left: 100%; width: 100vw; background: #1d1d1f;
     }
-    .casa h2, .cardapio-intro h2, .chapa-sec h2, .lugar h2, .vinil h2, .eco h2, .ide h2, .convite h2, .proposta h2, .ji h2 { font-size: 1.85rem; }
+    .casa h2, .cardapio-intro h2, .chapa-sec h2, .lugar h2, .vinil h2, .eco h2, .ide h2, .convite h2, .proposta h2, .ji h2, .modelo h2, .temporada h2 { font-size: 1.85rem; }
     .eixos, .press { grid-template-columns: 1fr; }
     .hero-lead { color: var(--tinta); text-shadow: none; }
     .hero-lead strong { color: var(--tinta); }
@@ -415,6 +417,27 @@
     .strip-track span { font-size: 0.68rem; letter-spacing: 0.12em; }
     .strip-track span::after { margin: 0 16px; }
   }
+
+  /* ====== OS ESPAÇOS / O ENCONTRO / O MODELO / TEMPORADA ====== */
+  .espacos { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px; margin-top: 32px; }
+  .espaco img { width: 100%; aspect-ratio: 4000 / 3444; object-fit: cover; display: block; border-radius: 4px; background: #eee9df; }
+  .espaco h3 { font-size: 1.3rem; margin: 16px 0 6px; }
+  .espaco p { font-size: 0.98rem; color: var(--tinta); }
+  .enc-narr { margin-top: 48px; max-width: 980px; }
+  .enc-narr p { font-size: 1.3rem; line-height: 1.6; color: var(--tinta); }
+  .modelo-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; margin-top: 48px; }
+  .modelo-grid .eco-card .when { color: #356b69; }
+  .timeline { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; margin-top: 40px; border-top: 2px solid var(--tinta); padding-top: 18px; }
+  .mes-nome { font-size: 0.78rem; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 700; margin-bottom: 12px; }
+  .mes-bar { padding: 14px 16px; border-radius: 4px; background: #1f1f21; color: #efe9dd; font-weight: 500; }
+  .mes.off .mes-bar { background: transparent; color: #356b69; border: 1.5px dashed #b8b8b8; }
+  .ide-contatos { margin-top: 32px; padding-top: 22px; border-top: 1px solid var(--rule-strong); }
+  @media (max-width: 880px) {
+    .espacos, .modelo-grid { grid-template-columns: 1fr 1fr; gap: 22px; }
+    .timeline { grid-template-columns: 1fr; }
+    .enc-narr p { font-size: 1.12rem; }
+  }
+  @media (max-width: 620px) { .espacos, .modelo-grid { grid-template-columns: 1fr; } }
 </style>
 </head>
 
@@ -497,12 +520,12 @@
     <nav class="section-nav" aria-label="Seções">
       <a href="#casa" data-lang-pt>Bem-vindos</a><a href="#casa" data-lang-es>Bienvenidos</a>
       <a href="#proposta" data-lang-pt>A proposta</a><a href="#proposta" data-lang-es>La propuesta</a>
-      <a href="#vinil" data-lang-pt>Sala de vinil</a><a href="#vinil" data-lang-es>Sala de vinilo</a>
-      <a href="#encontros" data-lang-pt>Encontros</a><a href="#encontros" data-lang-es>Encuentros</a>
+      <a href="#espacos" data-lang-pt>Os espaços</a><a href="#espacos" data-lang-es>Los espacios</a>
+      <a href="#encontro" data-lang-pt>O encontro</a><a href="#encontro" data-lang-es>El encuentro</a>
+      <a href="#modelo" data-lang-pt>O modelo</a><a href="#modelo" data-lang-es>El modelo</a>
       <a href="#ji" data-lang-pt>O lugar</a><a href="#ji" data-lang-es>El lugar</a>
-      <a href="#eco" data-lang-pt>Circuito</a><a href="#eco" data-lang-es>Circuito</a>
-      <a href="#ide" data-lang-pt>Idealizadora</a><a href="#ide" data-lang-es>Idealizadora</a>
-      <a href="#convite" data-lang-pt>Contato</a><a href="#convite" data-lang-es>Contacto</a>
+      <a href="#eco" data-lang-pt>A cena</a><a href="#eco" data-lang-es>La escena</a>
+      <a href="#ide" data-lang-pt>Contato</a><a href="#ide" data-lang-es>Contacto</a>
     </nav>
     <div class="lang-toggle">
       <button class="active" onclick="setLang('pt', this)">PT</button>
@@ -514,8 +537,7 @@
 
 <!-- ============== HERO (foto no fundo) ============== -->
 <section class="hero">
-  <img class="hero-bg" src="https://carolferres.github.io/content/CasitaDC-Final-5.jpg" alt="Cozinha aberta da Casa Brasil em José Ignacio – madeira, plantas e a lousa com o menu da semana"/>
-  <div class="hero-scrim"></div>
+  <img class="hero-bg" src="https://carolferres.github.io/content/Cozinha-capa.jpg" alt="Cozinha da Casa Brasil em José Ignacio"/>
   <div class="container hero-inner">
     <div class="hero-text reveal">
       <h1>
@@ -528,11 +550,9 @@
 
 <!-- ============== STRIP ============== -->
 <div class="strip" aria-hidden="true">
-  <div class="strip-track">
-    <span data-lang-pt>Música</span><span data-lang-pt>Arte</span><span data-lang-pt>Literatura</span><span data-lang-pt>Cozinha</span><span data-lang-pt>José Ignacio</span><span data-lang-pt>Brasil–Uruguai</span>
-    <span data-lang-pt>Música</span><span data-lang-pt>Arte</span><span data-lang-pt>Literatura</span><span data-lang-pt>Cozinha</span><span data-lang-pt>José Ignacio</span><span data-lang-pt>Brasil–Uruguai</span>
-    <span data-lang-es>Música</span><span data-lang-es>Arte</span><span data-lang-es>Literatura</span><span data-lang-es>Cocina</span><span data-lang-es>José Ignacio</span><span data-lang-es>Brasil–Uruguay</span>
-    <span data-lang-es>Música</span><span data-lang-es>Arte</span><span data-lang-es>Literatura</span><span data-lang-es>Cocina</span><span data-lang-es>José Ignacio</span><span data-lang-es>Brasil–Uruguay</span>
+  <div class="container strip-track">
+    <div class="strip-row" data-lang-pt><span>Música</span><span>Literatura</span><span>Cozinha</span><span>Arte</span><span>José Ignacio</span><span>Brasil–Uruguai</span></div>
+    <div class="strip-row" data-lang-es><span>Música</span><span>Literatura</span><span>Cocina</span><span>Arte</span><span>José Ignacio</span><span>Brasil–Uruguay</span></div>
   </div>
 </div>
 
@@ -574,8 +594,8 @@
           <span data-lang-es>Una casa cultural<br>binacional</span>
         </h2>
         <div class="body">
-          <p data-lang-pt>Sediada em&nbsp;José Ignacio, povoado de&nbsp;pescadores no&nbsp;litoral uruguaio, a&nbsp;casa apresenta produções culturais brasileiras ao&nbsp;mercado internacional e&nbsp;fortalece o&nbsp;intercâmbio e&nbsp;as&nbsp;conexões entre Brasil e&nbsp;América&nbsp;Latina.</p>
-          <p data-lang-es>Con&nbsp;sede en&nbsp;José Ignacio, pueblo de&nbsp;pescadores en&nbsp;la&nbsp;costa uruguaya, la&nbsp;casa presenta producciones culturales brasileñas al&nbsp;mercado internacional y&nbsp;fortalece el&nbsp;intercambio y&nbsp;las&nbsp;conexiones entre Brasil y&nbsp;América&nbsp;Latina.</p>
+          <p data-lang-pt>Sediada em&nbsp;José Ignacio, povoado de&nbsp;pescadores no&nbsp;litoral uruguaio, a&nbsp;casa apresenta a&nbsp;cultura brasileira ao&nbsp;mercado internacional e&nbsp;fortalece o&nbsp;intercâmbio e&nbsp;as&nbsp;conexões entre Brasil e&nbsp;América&nbsp;Latina.</p>
+          <p data-lang-es>Con&nbsp;sede en&nbsp;José Ignacio, pueblo de&nbsp;pescadores en&nbsp;la&nbsp;costa uruguaya, la&nbsp;casa presenta la&nbsp;cultura brasileña al&nbsp;mercado internacional y&nbsp;fortalece el&nbsp;intercambio y&nbsp;las&nbsp;conexiones entre Brasil y&nbsp;América&nbsp;Latina.</p>
         </div>
       </div>
       <div class="reveal">
@@ -585,71 +605,113 @@
   </div>
 </section>
 
-<!-- ============== SALA DE VINIL ============== -->
-<section class="block vinil" id="vinil">
+<!-- ============== OS ESPAÇOS ============== -->
+<section class="block vinil" id="espacos">
   <div class="container">
-    <div class="casa-grid">
-      <div class="reveal">
-        <div class="eyebrow">
-          <span data-lang-pt>03 · A sala de vinil</span>
-          <span data-lang-es>03 · La sala de vinilo</span>
-        </div>
-        <h2>
-          <span data-lang-pt>Música para ouvir junto</span>
-          <span data-lang-es>Música para escuchar juntos</span>
-        </h2>
-      </div>
-      <div class="body reveal split-line">
-        <p data-lang-pt>A&nbsp;sala de&nbsp;vinil nasce com&nbsp;os&nbsp;12 grandes vinis brasileiros. Entre os&nbsp;encontros da&nbsp;temporada, a&nbsp;casa se&nbsp;abre para ouvir junto: quem vem&nbsp;traz um&nbsp;disco, e&nbsp;é&nbsp;assim que&nbsp;a&nbsp;coleção&nbsp;cresce.</p>
-        <p data-lang-es>La&nbsp;sala de&nbsp;vinilo nace con&nbsp;los&nbsp;12 grandes vinilos brasileños. Entre los&nbsp;encuentros de&nbsp;la&nbsp;temporada, la&nbsp;casa se&nbsp;abre para escuchar juntos: quien viene trae un&nbsp;disco, y&nbsp;así&nbsp;crece la&nbsp;colección.</p>
+    <div class="reveal">
+      <div class="eyebrow">
+        <span data-lang-pt>03 · Os espaços</span>
+        <span data-lang-es>03 · Los espacios</span>
       </div>
     </div>
-    <div class="vinil-fotos reveal">
-      <img class="f-parede" src="https://carolferres.github.io/content/parede-vinis-frente.jpg" alt="Os 12 vinis brasileiros expostos na parede da sala de vinil"/>
-      <img class="f-sala" src="https://carolferres.github.io/content/sala-vinil-frente-nova.jpg" alt="Sala de vinil da Casa Brasil: os 12 vinis brasileiros expostos na parede, o toca-discos e as caixas de som"/>
+    <div class="espacos reveal">
+      <div class="espaco">
+        <img src="https://carolferres.github.io/content/Sala-vinil-pequena.jpg" alt="Sala de vinil da Casa Brasil">
+        <h3 data-lang-pt>Sala de vinil</h3><h3 data-lang-es>Sala de vinilo</h3>
+        <p data-lang-pt>A&nbsp;sala de&nbsp;vinil nasce com&nbsp;os&nbsp;12 grandes vinis brasileiros. Quem vem&nbsp;traz um&nbsp;disco, e&nbsp;é&nbsp;assim que&nbsp;a&nbsp;coleção&nbsp;cresce.</p>
+        <p data-lang-es>La&nbsp;sala de&nbsp;vinilo nace con&nbsp;los&nbsp;12 grandes vinilos brasileños. Quien viene trae un&nbsp;disco, y&nbsp;así&nbsp;crece la&nbsp;colección.</p>
+      </div>
+      <div class="espaco">
+        <img src="https://carolferres.github.io/content/Cozinha-pequena.jpg" alt="Cozinha aberta da Casa Brasil">
+        <h3 data-lang-pt>Cozinha</h3><h3 data-lang-es>Cocina</h3>
+        <p data-lang-pt>Comidinhas típicas brasileiras servidas em&nbsp;volta da&nbsp;mesa, com&nbsp;a&nbsp;informalidade de&nbsp;uma&nbsp;casa do&nbsp;Brasil.</p>
+        <p data-lang-es>Bocaditos típicos brasileños servidos alrededor de&nbsp;la&nbsp;mesa, con&nbsp;la&nbsp;informalidad de&nbsp;una&nbsp;casa de&nbsp;Brasil.</p>
+      </div>
+      <div class="espaco">
+        <img src="https://carolferres.github.io/content/Porche-pequena.jpg" alt="Porche na frente da Casa Brasil">
+        <h3>Porche</h3>
+        <p data-lang-pt>O&nbsp;estúdio do&nbsp;podcast: conversas gravadas com&nbsp;os&nbsp;convidados na&nbsp;entrada da&nbsp;casa, ao&nbsp;entardecer.</p>
+        <p data-lang-es>El&nbsp;estudio del&nbsp;podcast: conversaciones grabadas con&nbsp;los&nbsp;invitados en&nbsp;la&nbsp;entrada de&nbsp;la&nbsp;casa, al&nbsp;atardecer.</p>
+      </div>
+      <div class="espaco">
+        <img src="https://carolferres.github.io/content/Deck-pequena.jpg" alt="Deck da Casa Brasil">
+        <h3>Deck</h3>
+        <p data-lang-pt>Rodas de&nbsp;choro e&nbsp;ensaios musicais em&nbsp;pequena escala, para deixar os&nbsp;encontros ainda&nbsp;melhores.</p>
+        <p data-lang-es>Ruedas de&nbsp;choro y&nbsp;ensayos musicales en&nbsp;pequeña escala, para que&nbsp;los&nbsp;encuentros sean aún&nbsp;mejores.</p>
+      </div>
     </div>
   </div>
 </section>
 
-<!-- ============== OS ENCONTROS ============== -->
-<section class="block proposta" id="encontros">
+<!-- ============== O ENCONTRO ============== -->
+<section class="block proposta" id="encontro">
   <div class="container">
     <div class="casa-grid" style="align-items: center;">
       <div class="reveal">
         <div class="label eyebrow">
-          <span data-lang-pt>04 · Os encontros</span>
-          <span data-lang-es>04 · Los encuentros</span>
+          <span data-lang-pt>04 · O encontro</span>
+          <span data-lang-es>04 · El encuentro</span>
         </div>
         <h2>
-          <span data-lang-pt>Quatro linguagens</span>
-          <span data-lang-es>Cuatro lenguajes</span>
+          <span data-lang-pt>Uma tarde<br>na Casa Brasil</span>
+          <span data-lang-es>Una tarde<br>en la Casa Brasil</span>
         </h2>
       </div>
       <div class="body reveal split-line">
-        <p data-lang-pt>Ao&nbsp;longo da&nbsp;temporada, a&nbsp;casa recebe músicos, artistas, escritores e&nbsp;cozinheiros brasileiros e&nbsp;internacionais, em&nbsp;sintonia com&nbsp;o&nbsp;calendário cultural de&nbsp;José Ignacio.</p>
-        <p data-lang-es>A&nbsp;lo&nbsp;largo de&nbsp;la&nbsp;temporada, la&nbsp;casa recibe a&nbsp;músicos, artistas, escritores y&nbsp;cocineros brasileños e&nbsp;internacionales, en&nbsp;sintonía con&nbsp;el&nbsp;calendario cultural de&nbsp;José Ignacio.</p>
+        <p data-lang-pt>A&nbsp;Casa Brasil reúne uma&nbsp;comunidade de&nbsp;brasileiros que&nbsp;convidam pessoas locais e&nbsp;de&nbsp;outras partes do&nbsp;mundo para integrar a&nbsp;cultura do&nbsp;Brasil a&nbsp;José Ignacio, com&nbsp;o&nbsp;olhar de&nbsp;quem entende o&nbsp;estilo de&nbsp;vida do&nbsp;povoado e&nbsp;o&nbsp;que&nbsp;ele&nbsp;representa para&nbsp;o&nbsp;mundo.</p>
+        <p data-lang-es>La&nbsp;Casa Brasil reúne una&nbsp;comunidad de&nbsp;brasileños que&nbsp;invitan a&nbsp;personas locales y&nbsp;de&nbsp;otras partes del&nbsp;mundo a&nbsp;integrar la&nbsp;cultura de&nbsp;Brasil a&nbsp;José Ignacio, con&nbsp;la&nbsp;mirada de&nbsp;quien entiende el&nbsp;estilo de&nbsp;vida del&nbsp;pueblo y&nbsp;lo&nbsp;que&nbsp;representa para&nbsp;el&nbsp;mundo.</p>
       </div>
     </div>
-    <div class="eixos reveal">
-      <div class="eixo">
-        <div class="eixo-head"><span class="plate">1</span><h3>Música</h3></div>
-        <p data-lang-pt>Encontros com&nbsp;músicos brasileiros e&nbsp;internacionais, em&nbsp;formato íntimo, que&nbsp;levam a&nbsp;música brasileira ao&nbsp;público da&nbsp;região.</p>
-        <p data-lang-es>Encuentros con&nbsp;músicos brasileños e&nbsp;internacionales, en&nbsp;formato íntimo, que&nbsp;llevan la&nbsp;música brasileña al&nbsp;público de&nbsp;la&nbsp;región.</p>
+    <div class="enc-narr reveal">
+      <p data-lang-pt>O&nbsp;encontro ideal: o&nbsp;encontro começa no&nbsp;fim&nbsp;da&nbsp;tarde. Cada convidado chega com&nbsp;um&nbsp;disco, que&nbsp;passa a&nbsp;fazer parte da&nbsp;coleção da&nbsp;sala de&nbsp;vinil. Enquanto o&nbsp;disco gira, a&nbsp;cozinha serve comidinhas brasileiras em&nbsp;volta da&nbsp;mesa. No&nbsp;porche, com&nbsp;a&nbsp;luz&nbsp;do&nbsp;entardecer, o&nbsp;podcast grava uma&nbsp;conversa com&nbsp;quem está na&nbsp;casa. A&nbsp;noite termina no&nbsp;deck, com&nbsp;uma&nbsp;roda de&nbsp;choro ou&nbsp;um&nbsp;ensaio musical em&nbsp;pequena&nbsp;escala.</p>
+      <p data-lang-es>El&nbsp;encuentro ideal: el&nbsp;encuentro empieza al&nbsp;final de&nbsp;la&nbsp;tarde. Cada invitado llega con&nbsp;un&nbsp;disco, que&nbsp;pasa a&nbsp;formar parte de&nbsp;la&nbsp;colección de&nbsp;la&nbsp;sala de&nbsp;vinilo. Mientras el&nbsp;disco gira, la&nbsp;cocina sirve bocaditos brasileños alrededor de&nbsp;la&nbsp;mesa. En&nbsp;el&nbsp;porche, con&nbsp;la&nbsp;luz&nbsp;del&nbsp;atardecer, el&nbsp;podcast graba una&nbsp;conversación con&nbsp;quienes están en&nbsp;la&nbsp;casa. La&nbsp;noche termina en&nbsp;el&nbsp;deck, con&nbsp;una&nbsp;rueda de&nbsp;choro o&nbsp;un&nbsp;ensayo musical en&nbsp;pequeña&nbsp;escala.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============== O MODELO ============== -->
+<section class="block modelo" id="modelo">
+  <div class="container">
+    <div class="casa-grid" style="align-items: center;">
+      <div class="reveal">
+        <div class="label eyebrow">
+          <span data-lang-pt>05 · O modelo</span>
+          <span data-lang-es>05 · El modelo</span>
+        </div>
+        <h2>
+          <span data-lang-pt>Brasil em comunidade<br>com José Ignacio</span>
+          <span data-lang-es>Brasil en comunidad<br>con José Ignacio</span>
+        </h2>
       </div>
-      <div class="eixo">
-        <div class="eixo-head"><span class="plate">2</span><h3>Arte</h3></div>
-        <p data-lang-pt>Exposições e&nbsp;encontros com&nbsp;artistas brasileiros e&nbsp;internacionais, de&nbsp;diferentes linguagens, abertos ao&nbsp;circuito de&nbsp;galerias, curadores e&nbsp;colecionadores de&nbsp;José Ignacio.</p>
-        <p data-lang-es>Exposiciones y&nbsp;encuentros con&nbsp;artistas brasileños e&nbsp;internacionales, de&nbsp;distintos lenguajes, abiertos al&nbsp;circuito de&nbsp;galerías, curadores y&nbsp;coleccionistas de&nbsp;José Ignacio.</p>
+      <div class="body reveal split-line">
+        <p data-lang-pt>Tudo começa na&nbsp;casa, porque a&nbsp;comunidade se&nbsp;constrói a&nbsp;partir dela. Da&nbsp;convivência nascem parcerias, culturais e&nbsp;de&nbsp;negócios.</p>
+        <p data-lang-es>Todo empieza en&nbsp;la&nbsp;casa, porque la&nbsp;comunidad se&nbsp;construye a&nbsp;partir de&nbsp;ella. De&nbsp;la&nbsp;convivencia nacen alianzas, culturales y&nbsp;de&nbsp;negocios.</p>
       </div>
-      <div class="eixo">
-        <div class="eixo-head"><span class="plate">3</span><h3>Literatura</h3></div>
-        <p data-lang-pt>Lançamentos de&nbsp;livros de&nbsp;autores brasileiros, com&nbsp;leituras e&nbsp;conversas que&nbsp;aproximam as&nbsp;obras de&nbsp;editoras, tradutores e&nbsp;leitores de&nbsp;língua espanhola.</p>
-        <p data-lang-es>Lanzamientos de&nbsp;libros de&nbsp;autores brasileños, con&nbsp;lecturas y&nbsp;conversaciones que&nbsp;acercan las&nbsp;obras a&nbsp;editoriales, traductores y&nbsp;lectores de&nbsp;habla hispana.</p>
+    </div>
+    <div class="modelo-grid reveal">
+      <div class="eco-card">
+        <div class="when">01</div>
+        <h3 data-lang-pt>A casa</h3><h3 data-lang-es>La casa</h3>
+        <p data-lang-pt>Onde a&nbsp;comunidade se&nbsp;encontra: os&nbsp;encontros da&nbsp;temporada, a&nbsp;sala de&nbsp;vinil, a&nbsp;mesa&nbsp;e&nbsp;o&nbsp;podcast.</p>
+        <p data-lang-es>Donde la&nbsp;comunidad se&nbsp;encuentra: los&nbsp;encuentros de&nbsp;la&nbsp;temporada, la&nbsp;sala de&nbsp;vinilo, la&nbsp;mesa&nbsp;y&nbsp;el&nbsp;podcast.</p>
       </div>
-      <div class="eixo">
-        <div class="eixo-head"><span class="plate">4</span><h3>Cozinha</h3></div>
-        <p data-lang-pt>Comidinhas típicas e&nbsp;encontros com&nbsp;cozinheiros brasileiros e&nbsp;locais, em&nbsp;torno da&nbsp;mesa, que&nbsp;levam os&nbsp;sabores do&nbsp;Brasil à&nbsp;região.</p>
-        <p data-lang-es>Bocaditos típicos y&nbsp;encuentros con&nbsp;cocineros brasileños y&nbsp;locales, alrededor de&nbsp;la&nbsp;mesa, que&nbsp;llevan los&nbsp;sabores de&nbsp;Brasil a&nbsp;la&nbsp;región.</p>
+      <div class="eco-card">
+        <div class="when">02</div>
+        <h3 data-lang-pt>A comunidade</h3><h3 data-lang-es>La comunidad</h3>
+        <p data-lang-pt>Brasileiros, locais e&nbsp;internacionais reunidos em&nbsp;torno da&nbsp;cultura brasileira em&nbsp;José&nbsp;Ignacio.</p>
+        <p data-lang-es>Brasileños, locales e&nbsp;internacionales reunidos en&nbsp;torno a&nbsp;la&nbsp;cultura brasileña en&nbsp;José&nbsp;Ignacio.</p>
+      </div>
+      <div class="eco-card">
+        <div class="when">03</div>
+        <h3 data-lang-pt>Parcerias culturais</h3><h3 data-lang-es>Alianzas culturales</h3>
+        <p data-lang-pt>Projetos com&nbsp;artistas, cozinheiros e&nbsp;espaços locais, que&nbsp;combinam a&nbsp;cultura brasileira com&nbsp;a&nbsp;local&nbsp;e&nbsp;internacional.</p>
+        <p data-lang-es>Proyectos con&nbsp;artistas, cocineros y&nbsp;espacios locales, que&nbsp;combinan la&nbsp;cultura brasileña con&nbsp;la&nbsp;local&nbsp;e&nbsp;internacional.</p>
+      </div>
+      <div class="eco-card">
+        <div class="when">04</div>
+        <h3 data-lang-pt>Negócios em parceria</h3><h3 data-lang-es>Negocios en alianza</h3>
+        <p data-lang-pt>A&nbsp;convivência cria proximidade e&nbsp;confiança entre brasileiros e&nbsp;locais, e&nbsp;daí&nbsp;nascem negócios feitos a&nbsp;quatro&nbsp;mãos.</p>
+        <p data-lang-es>La&nbsp;convivencia crea cercanía y&nbsp;confianza entre brasileños y&nbsp;locales, y&nbsp;de&nbsp;ahí&nbsp;nacen negocios hechos a&nbsp;cuatro&nbsp;manos.</p>
       </div>
     </div>
   </div>
@@ -661,8 +723,8 @@
     <div class="casa-grid">
       <div class="reveal">
         <div class="label eyebrow">
-          <span data-lang-pt>05 · O lugar</span>
-          <span data-lang-es>05 · El lugar</span>
+          <span data-lang-pt>06 · O lugar</span>
+          <span data-lang-es>06 · El lugar</span>
         </div>
         <h2>
           <span data-lang-pt>Por que José Ignacio?</span>
@@ -716,18 +778,18 @@
   <div class="container">
     <div class="reveal">
       <div class="eyebrow verde">
-        <span data-lang-pt>06 · O circuito de José Ignacio</span>
-        <span data-lang-es>06 · El circuito de José Ignacio</span>
+        <span data-lang-pt>07 · A cena de José Ignacio</span>
+        <span data-lang-es>07 · La escena de José Ignacio</span>
       </div>
       <h2>
         <span data-lang-pt>Entre boas companhias</span>
         <span data-lang-es>Entre buenas compañías</span>
       </h2>
       <p class="eco-intro" data-lang-pt>
-        A&nbsp;Casa Brasil se&nbsp;soma a&nbsp;um&nbsp;circuito cultural que&nbsp;já&nbsp;existe em&nbsp;José Ignacio, trazendo uma&nbsp;presença brasileira de&nbsp;rosto próprio, em&nbsp;escala íntima.
+        A&nbsp;Casa Brasil se&nbsp;soma a&nbsp;uma&nbsp;cena cultural que&nbsp;já&nbsp;existe em&nbsp;José Ignacio, trazendo uma&nbsp;presença brasileira de&nbsp;rosto próprio, em&nbsp;escala íntima.
       </p>
       <p class="eco-intro" data-lang-es>
-        Casa Brasil se&nbsp;suma a&nbsp;un&nbsp;circuito cultural que&nbsp;ya&nbsp;existe en&nbsp;José Ignacio, trayendo una&nbsp;presencia brasileña con&nbsp;rostro propio, en&nbsp;escala íntima.
+        Casa Brasil se&nbsp;suma a&nbsp;una&nbsp;escena cultural que&nbsp;ya&nbsp;existe en&nbsp;José Ignacio, trayendo una&nbsp;presencia brasileña con&nbsp;rostro propio, en&nbsp;escala íntima.
       </p>
     </div>
 
@@ -818,42 +880,14 @@
     <div class="ide-grid">
       <div class="ide-text reveal">
         <div class="eyebrow">
-          <span data-lang-pt>07 · Idealizadora</span>
-          <span data-lang-es>07 · Idealizadora</span>
+          <span data-lang-pt>08 · Idealizadora e contato</span>
+          <span data-lang-es>08 · Idealizadora y contacto</span>
         </div>
         <h2>Carolina Ferrés</h2>
 
         <p data-lang-pt>Atuo na&nbsp;construção de&nbsp;pontes culturais, institucionais e&nbsp;narrativas entre o&nbsp;universo brasileiro e&nbsp;o&nbsp;hispano&#8209;latino. A&nbsp;Casa Brasil nasce dessa dupla&nbsp;pertença.</p>
         <p data-lang-es>Actúo en&nbsp;la&nbsp;construcción de&nbsp;puentes culturales, institucionales y&nbsp;narrativos entre el&nbsp;universo brasileño y&nbsp;el&nbsp;hispano&#8209;latino. Casa Brasil nace de&nbsp;esa&nbsp;doble&nbsp;pertenencia.</p>
-      </div>
-      <div class="ide-photos reveal">
-        <img src="https://carolferres.github.io/content/CaroFerres.jpg" alt="Carolina Ferrés, idealizadora da Casa Brasil"/>
-        <img src="https://carolferres.github.io/content/Doblechapa.jpg" alt="As duas placas, uma brasileira e uma uruguaia"/>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ============== CONTATO ============== -->
-<section class="block convite" id="convite">
-  <div class="container">
-    <div class="casa-grid">
-      <div class="reveal">
-        <div class="eyebrow">
-          <span data-lang-pt>08 · Contato</span>
-          <span data-lang-es>08 · Contacto</span>
-        </div>
-        <h2>
-          <span data-lang-pt>Vamos sentar à mesa</span>
-          <span data-lang-es>Sentémonos a la mesa</span>
-        </h2>
-      </div>
-      <div class="body reveal split-line">
-        <p data-lang-pt>Será um&nbsp;prazer receber você na&nbsp;Casa Brasil. Escreva para saber da&nbsp;programação da&nbsp;temporada ou&nbsp;propor um&nbsp;encontro.</p>
-        <p data-lang-es>Será un&nbsp;placer recibirle en&nbsp;Casa Brasil. Escriba para conocer la&nbsp;programación de&nbsp;la&nbsp;temporada o&nbsp;proponer un&nbsp;encuentro.</p>
-      </div>
-    </div>
-    <div class="contato-row reveal">
+        <div class="contato-row ide-contatos">
       <div class="contato-item">
         <div class="tag">E-mail</div>
         <a href="mailto:cafe@cafenarua.org">cafe@cafenarua.org</a>
@@ -867,6 +901,12 @@
         <div class="tag" data-lang-pt>Contato · Uruguai</div>
         <div class="tag" data-lang-es>Contacto · Uruguay</div>
         <a href="tel:+59897955654">+598 97 955 654</a>
+      </div>
+    </div>
+      </div>
+      <div class="ide-photos reveal">
+        <img src="https://carolferres.github.io/content/CaroFerres.jpg" alt="Carolina Ferrés, idealizadora da Casa Brasil"/>
+        <img src="https://carolferres.github.io/content/Doblechapa.jpg" alt="As duas placas, uma brasileira e uma uruguaia"/>
       </div>
     </div>
   </div>
